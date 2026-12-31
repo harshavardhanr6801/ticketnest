@@ -17,7 +17,7 @@ public interface MovieMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
-    @Mapping(target = "_active", ignore = true)
+    @Mapping(target = "active", ignore = true)
     MovieEntity toEntity(MovieCreateRequest request);
 
     @Mapping(target = "Title", source = "title")
@@ -25,7 +25,7 @@ public interface MovieMapper {
     @Mapping(target = "language", source = "language")
     @Mapping(target = "Genre", source = "genre")
     @Mapping(target = "Description", source = "description")
-    @Mapping(target = "is_active", source = "_active")
+    @Mapping(target = "is_active", source = "active")
     MovieCreateResponse toCreateResponse(MovieEntity entity);
 
     @Mapping(target = "Title", source = "title")
@@ -39,6 +39,6 @@ public interface MovieMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
-    @Mapping(target = "_active", ignore = true)
+    @Mapping(target = "active", ignore = true)
     void updateEntity(MovieUpdateRequest request, @MappingTarget MovieEntity entity);
 }

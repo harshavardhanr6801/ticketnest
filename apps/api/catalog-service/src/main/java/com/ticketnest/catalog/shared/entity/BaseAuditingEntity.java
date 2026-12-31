@@ -6,7 +6,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
-import jakarta.persistence.Entity;
+import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,7 +20,6 @@ import lombok.Setter;
 import lombok.SuperBuilder;
 
 @MappedSuperclass
-@Entity
 @Getter
 @Setter
 @SuperBuilder
@@ -40,6 +39,7 @@ public abstract class BaseAuditingEntity {
     private Instant updatedAt;
 
     @Builder.Default
-    private boolean is_active = true;
+    @Column(name = "is_active", nullable = false)
+    private boolean active = true;
 
 }
