@@ -82,6 +82,7 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
+    @Transactional
     public void deleteMovie(Long id) {
 
         log.info("Deleting movie with id={}", id);
