@@ -1,6 +1,10 @@
 package com.ticketnest.catalog.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import com.ticketnest.catalog.dto.response.MovieResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,7 +34,17 @@ public class MovieController {
     }
 
 
-    @PostMapping("path")
+    @GetMapping
+    public ResponseEntity<List<MovieResponse>> getAllMovies() {
+        return ResponseEntity.ok(movieService.getAllMovies());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<MovieResponse> getMovie(@PathVariable Long id) {
+        return ResponseEntity.ok(movieService.getMovieById(id));
+    }
+
+    @PostMapping
     public ResponseEntity<MovieCreateResponse> createMovie (@Valid @RequestBody MovieCreateRequest createRequest){
         MovieCreateResponse created = movieService.createMovie(createRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
