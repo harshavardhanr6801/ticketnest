@@ -1,6 +1,7 @@
 package com.ticketnest.catalog.service.impl;
 
 import java.time.Instant;
+import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -10,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ticketnest.catalog.dto.request.MovieCreateRequest;
 import com.ticketnest.catalog.dto.request.MovieUpdateRequest;
 import com.ticketnest.catalog.dto.response.MovieCreateResponse;
+import com.ticketnest.catalog.dto.response.MovieResponse;
 import com.ticketnest.catalog.dto.response.MovieUpdateResponse;
 import com.ticketnest.catalog.entity.MovieEntity;
 import com.ticketnest.catalog.mapper.MovieMapper;
@@ -99,4 +101,21 @@ public class MovieServiceImpl implements MovieService {
 
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<MovieResponse> getAllMovies() {
+        return movieRepository.findAll().stream()
+                .map(movieMapper::toResponse)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public MovieResponse getMovieById(Long id) {
+        return movieRepository.findById(id)
+                .map(movieMapper::toResponse)
+                .orElseThrow(() -> new MovieNotFoundException("Movie not found with ID: " + id));
+    }
+
 }
+    
